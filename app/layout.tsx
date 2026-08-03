@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import CinematicGate from "./CinematicGate";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -9,22 +10,22 @@ export async function generateMetadata(): Promise<Metadata> {
   const origin = `${protocol}://${host}`;
 
   return {
-    title: "ENAC E-Summit 2026 — Where Innovation Meets Magic",
-    description: "Enter an original wizarding academy for three spellbinding days of innovation, entrepreneurship, competitions and student creativity at CURAJ.",
+    title: "ENAC 3-Day Innovation & Entrepreneurship Fest — Where Innovation Meets Magic",
+    description: "Explore ENAC's three-day programme of innovation, entrepreneurship, technical learning, pitching, a 30-hour hackathon and student engagement at CURAJ.",
     icons: {
       icon: "/favicon.png",
       shortcut: "/favicon.png",
     },
     openGraph: {
-      title: "ENAC E-Summit 2026 — Where Innovation Meets Magic",
-      description: "A three-day wizarding festival of innovation, entrepreneurship and national student talent at CURAJ.",
+      title: "ENAC 3-Day Innovation & Entrepreneurship Fest",
+      description: "Where innovation meets magic: three days of technical learning, startup culture, pitching, prototyping and student engagement at CURAJ.",
       type: "website",
-      images: [{ url: `${origin}/og.png`, width: 1672, height: 941, alt: "ENAC E-Summit 2026 moonlit wizarding academy and owl post invitation" }],
+      images: [{ url: `${origin}/og.png`, width: 1672, height: 941, alt: "Moonlit wizarding academy and owl post invitation for ENAC's three-day innovation fest" }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "ENAC E-Summit 2026 — Where Innovation Meets Magic",
-      description: "A spellbinding national festival for India’s student builders, founders and visionaries.",
+      title: "ENAC 3-Day Innovation & Entrepreneurship Fest",
+      description: "A three-day programme of innovation, entrepreneurship, pitching, prototyping and student engagement at CURAJ.",
       images: [`${origin}/og.png`],
     },
   };
@@ -33,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body><CinematicGate>{children}</CinematicGate></body>
     </html>
   );
 }
