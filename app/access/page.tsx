@@ -1,46 +1,46 @@
 "use client";
 
-import Link from "next/link";
+import { FormEvent, useMemo, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  CalendarDays,
-  GraduationCap,
-  MapPin,
+  Building2,
+  Check,
+  Mail,
+  Phone,
   ScrollText,
-  ShieldCheck,
-  Users2,
+  Sparkles,
+  User,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import Link from "../AppLink";
 
-const statusFacts = [
-  {
-    label: "Festival dates",
-    value: "13–15 September 2026",
-    detail: "Three full days",
-    icon: CalendarDays,
-  },
-  {
-    label: "Proposed venue",
-    value: "CURAJ campus",
-    detail: "Seminar hall or auditorium, classrooms, labs, open areas and activity zones",
-    icon: MapPin,
-  },
-  {
-    label: "Hackathon teams",
-    value: "2–4 members",
-    detail: "Approximately 30 hours from Day 1 to Day 2",
-    icon: Users2,
-  },
-  {
-    label: "School programme",
-    value: "Classes IX–XII",
-    detail: "A separate programme for school participants",
-    icon: GraduationCap,
-  },
-];
+const zones = [
+  ["main-stage", "Main Stage"],
+  ["hackathon", "Hackathon"],
+  ["startup-ideation", "Startup & Ideation"],
+  ["fun-engagement", "Fun & Engagement"],
+] as const;
 
 export default function AccessPage() {
+  const requestedZone = useMemo(() => new URLSearchParams(window.location.search).get("zone"), []);
+  const [selectedZone, setSelectedZone] = useState(
+    zones.some(([slug]) => slug === requestedZone) ? requestedZone! : "hackathon",
+  );
+  const [submitted, setSubmitted] = useState(false);
+  const [registrantName, setRegistrantName] = useState("");
+
+  const submitRegistration = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get("name") ?? "Participant");
+    const payload = Object.fromEntries(form.entries());
+    window.localStorage.setItem("enac-registration-draft", JSON.stringify({ ...payload, zone: selectedZone, savedAt: new Date().toISOString() }));
+    setRegistrantName(name);
+    setSubmitted(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <main className="access-page">
       <div className="access-art" aria-hidden="true">
@@ -49,10 +49,10 @@ export default function AccessPage() {
         <div className="access-orbits"><i /><i /><i /></div>
         <div className="access-art-copy">
           <span>ENAC · 13–15 SEPTEMBER 2026</span>
-          <h1>THE FESTIVAL<br />AWAITS <em>YOU.</em></h1>
-          <p>Three days of innovation, technical learning, entrepreneurship, pitching, building and continuous engagement at CURAJ.</p>
+          <h1>YOUR JOURNEY<br />STARTS <em>HERE.</em></h1>
+          <p>Choose a zone, assemble your team and step into three days of innovation, entrepreneurship and fearless experimentation at CURAJ.</p>
         </div>
-        <div className="access-status"><i /><span>REGISTRATION SCROLL</span><strong>STATUS NOTICE</strong></div>
+        <div className="access-status"><i /><span>REGISTRATION PORTAL</span><strong>FRONTEND LIVE</strong></div>
       </div>
 
       <section className="access-panel">
@@ -62,49 +62,41 @@ export default function AccessPage() {
         </header>
 
         <div className="access-content">
-          <motion.div
-            className="registration-status-view"
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="access-eyebrow"><ScrollText size={15} /> OFFICIAL PROPOSAL STATUS / 01</div>
-            <h2>REGISTRATION<br /><span>TO BE ANNOUNCED.</span></h2>
-            <p className="access-intro"><strong>ENAC 3-Day Innovation &amp; Entrepreneurship Fest</strong> is organised by ENAC – Engineers Network at CURAJ.</p>
+          {!submitted ? (
+            <motion.form className="register-view" onSubmit={submitRegistration} initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55 }}>
+              <div className="access-eyebrow"><ScrollText size={15} /> PARTICIPANT REGISTRATION / 2026</div>
+              <div className="registration-heading"><div><h2>CLAIM YOUR<br /><span>INVITATION.</span></h2><p>Tell ENAC where you want to create, compete and connect.</p></div></div>
 
-            <div className="status-facts">
-              {statusFacts.map((fact, index) => {
-                const FactIcon = fact.icon;
-                return (
-                  <motion.article
-                    key={fact.label}
-                    initial={{ opacity: 0, x: 18 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.12 + index * 0.07 }}
-                  >
-                    <FactIcon size={18} />
-                    <div><span>{fact.label}</span><strong>{fact.value}</strong><p>{fact.detail}</p></div>
-                  </motion.article>
-                );
-              })}
-            </div>
-
-            <div className="status-note">
-              <ShieldCheck size={19} />
-              <div>
-                <strong>No registration details have been published in the proposal.</strong>
-                <p>It contains no registration URL, deadline, contact name, email address or phone number. Official participation details must be announced by ENAC.</p>
+              <div className="form-grid">
+                <label className="simple-field"><span>Full name</span><div className="field-icon-wrap"><User /><input name="name" type="text" placeholder="Your full name" required /></div></label>
+                <label className="simple-field"><span>Email address</span><div className="field-icon-wrap"><Mail /><input name="email" type="email" placeholder="you@example.com" required /></div></label>
+                <label className="simple-field"><span>Phone number</span><div className="field-icon-wrap"><Phone /><input name="phone" type="tel" placeholder="+91 98765 43210" required /></div></label>
+                <label className="simple-field"><span>College / organisation</span><div className="field-icon-wrap"><Building2 /><input name="institution" type="text" placeholder="Your institution" required /></div></label>
               </div>
-            </div>
 
-            <div className="status-actions">
-              <Link className="submit-access" href="/#three-days">VIEW THE THREE-DAY OVERVIEW <ArrowRight /></Link>
-              <Link href="/"><ArrowLeft size={15} /> RETURN TO THE FESTIVAL</Link>
-            </div>
-          </motion.div>
+              <fieldset className="interest-fieldset">
+                <legend>Choose your primary activity zone</legend>
+                <p>You can explore every zone during the festival.</p>
+                <div>{zones.map(([slug, label], index) => <label key={slug} className={selectedZone === slug ? "selected" : ""}><input type="radio" name="zone" value={slug} checked={selectedZone === slug} onChange={() => setSelectedZone(slug)} /><span>0{index + 1}</span><strong>{label}</strong><i><Check /></i></label>)}</div>
+              </fieldset>
+
+              <label className="consent"><input name="updates" type="checkbox" required /><span><Check /></span><p>I agree to receive essential festival, schedule and registration updates from ENAC.</p></label>
+              <button className="submit-access" type="submit"><span>CREATE MY FESTIVAL PROFILE</span><ArrowRight /></button>
+              <p className="frontend-disclosure"><Sparkles /> Frontend registration is active. Your draft is stored securely on this device until the Express/Mongo submission service is connected.</p>
+            </motion.form>
+          ) : (
+            <motion.div className="success-view" initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .55 }}>
+              <div className="success-signal"><i /><i /><div><Check /></div></div>
+              <span>FESTIVAL PROFILE CREATED</span>
+              <h2>WELCOME,<br /><em>{registrantName.split(" ")[0].toUpperCase()}.</em></h2>
+              <p>Your chosen path is saved on this device. ENAC can connect this exact profile to the MERN registration service when the backend phase begins.</p>
+              <button onClick={() => setSubmitted(false)}>EDIT MY DETAILS <ArrowRight /></button>
+              <Link href="/">RETURN TO THE FESTIVAL</Link>
+            </motion.div>
+          )}
         </div>
 
-        <footer className="access-footer"><span>ENAC 3-DAY INNOVATION &amp; ENTREPRENEURSHIP FEST</span><span>ORGANISED BY ENAC – ENGINEERS NETWORK AT CURAJ</span></footer>
+        <footer className="access-footer"><span>ENAC E-SUMMIT 2026</span><span>13–15 SEPTEMBER · CURAJ</span></footer>
       </section>
     </main>
   );

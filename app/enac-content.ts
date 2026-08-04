@@ -15,7 +15,7 @@ export const festMeta = {
 };
 
 export const introduction = [
-  "ENAC is planning to organise a 3-Day Innovation & Entrepreneurship Fest with the aim of promoting innovation, technical learning, startup culture, creativity, problem-solving, teamwork and leadership among students.",
+  "ENAC presents a 3-Day Innovation & Entrepreneurship Fest created to ignite innovation, technical learning, startup culture, creativity, problem-solving, teamwork and leadership among students.",
   "The fest will include a combination of technical events, entrepreneurship-based activities, idea pitching, incubation-level interaction, a hackathon, guest sessions, founder meet, panel discussion and continuous fun engagement activities, spread comfortably across three days to give students more time to build, refine and present their ideas.",
   "This event will help students explore real-world problem solving and will also provide a platform for selected ideas to be presented before incubation representatives, mentors and startup experts.",
 ];
@@ -69,7 +69,7 @@ export const majorEvents = [
   { title: "Alumni Meet / Guest Interaction", day: "Day 1", zone: "Main Stage", detail: "Interaction with alumni or an invited guest." },
   { title: "Guest Sessions", day: "Day 1 & Day 2", zone: "Main Stage", detail: "Innovation, entrepreneurship, startups, technology, careers, incubation, product building and industry expectations." },
   { title: "Extended Hackathon", day: "Day 1 - Day 2", zone: "Hackathon Zone", detail: "Approximately 30 hours of real-world problem solving, prototype development, mentor reviews and final submission." },
-  { title: "Ideathon", day: "Programme event", zone: "Startup & Ideation Zone", detail: "Listed in the proposal as part of entrepreneurship and idea development." },
+  { title: "Ideathon", day: "Programme event", zone: "Startup & Ideation Zone", detail: "A focused entrepreneurship and idea-development challenge for emerging founders." },
   { title: "Market Research Round", day: "Day 1", zone: "Startup Zone", detail: "Teams validate ideas through user need, feasibility and competitor study." },
   { title: "Pitch-e-thon", day: "Day 1", zone: "Startup Zone", detail: "Two rounds of short, refined idea pitches leading to shortlisting." },
   { title: "Department-Wise Innovation Sessions", day: "Day 2", zone: "Department Rooms", detail: "Sessions or activities for CSE, ECE, BME and other branches." },
@@ -273,11 +273,11 @@ export const programmeContributors = [
 ];
 
 export const faqs = [
-  ["How long is the fest?", "The proposal defines a three-day Innovation & Entrepreneurship Fest."],
+  ["How long is the fest?", "ENAC E-Summit is a three-day Innovation & Entrepreneurship Fest."],
   ["Where will activities take place?", "Across the CURAJ campus in the seminar hall or auditorium, classrooms, labs, open areas and dedicated activity zones."],
-  ["How large can a hackathon team be?", "The proposal specifies 2 to 4 members per team."],
+  ["How large can a hackathon team be?", "Hackathon teams can include 2 to 4 members."],
   ["Who reaches the Shark Tank / Incubation Pitch Round?", "Only teams shortlisted from Pitch-e-thon qualify for the Day 3 Shark Tank / Incubation Pitch Round."],
-  ["Is possible funding guaranteed?", "No. The proposal states that funding depends on the quality, feasibility, scalability and potential of the idea."],
+  ["Is possible funding guaranteed?", "No. Support depends on the quality, feasibility, scalability and potential of each idea."],
   ["Are there activities for school students?", "Yes. A separate programme is proposed for Classes IX to XII."],
-  ["Where can I register?", "The proposal does not provide a registration link, deadline, email address or phone number. Official details are to be announced by ENAC."],
+  ["Where can I register?", "Use the Registration portal to create your festival profile and select your primary activity zone."],
 ];

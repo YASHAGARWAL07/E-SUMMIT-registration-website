@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./AppLink";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -143,11 +143,11 @@ export default function Home() {
         <motion.div className="hero-key-art" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.5, delay: .25, ease: [0.22, 1, .36, 1] }} />
         <div className="hero-moon-aura" aria-hidden="true" />
         <div className="hero-owl-aura" aria-hidden="true" />
-        <div className="hero-owl-3d-wrap">
+        <motion.div className="hero-owl-3d-wrap" initial={{ x: "58vw", y: "-24vh", rotate: -14, scale: .42, opacity: 0 }} animate={{ x: ["58vw", "26vw", "7vw", 0], y: ["-24vh", "-5vh", "5vh", 0], rotate: [-14, 8, -4, 0], scale: [.42, .72, 1.08, 1], opacity: [0, 1, 1, 1] }} transition={{ duration: 3.25, delay: .45, times: [0, .36, .76, 1], ease: [0.22, 1, .36, 1] }}>
           <Owl3D className="hero-owl-3d" interactive eager />
           <span className="owl-mail-badge" aria-hidden="true"><Mail /><i>E</i></span>
-          <span className="hero-owl-hint">DRAG TO TURN THE OWL</span>
-        </div>
+          <span className="hero-owl-hint">LIVE 3D OWL · DRAG TO LOOK AROUND</span>
+        </motion.div>
         <div className="hero-smoke" />
         <div className="hero-clouds" />
         <div className="hero-magic-sweep" aria-hidden="true" />
@@ -210,14 +210,14 @@ export default function Home() {
 
       <section className="join-magic" id="contact">
         <div className="join-bg" /><div className="join-veil" />
-        <motion.div className="join-copy proposal-contact" {...reveal}><span>OFFICIAL PROPOSAL STATUS</span><h2>CHOOSE YOUR<br /><em>PATH.</em></h2><p>{festMeta.dates} · {festMeta.duration}</p><p>{festMeta.venue}</p><small>The proposal does not yet list a registration link, deadline, contact name, email address or phone number. Each zone page links to this transparent registration-status notice.</small><Link href="/access"><ScrollText /> READ REGISTRATION STATUS <ArrowRight /></Link></motion.div>
+        <motion.div className="join-copy proposal-contact" {...reveal}><span>YOUR INVITATION AWAITS</span><h2>CHOOSE YOUR<br /><em>PATH.</em></h2><p>{festMeta.dates} · {festMeta.duration}</p><p>{festMeta.venue}</p><small>Choose your activity zone, assemble your team and join the ENAC community for three days of building, pitching and discovery.</small><Link href="/access"><ScrollText /> BEGIN REGISTRATION <ArrowRight /></Link></motion.div>
         <div className="join-owl"><Owl3D className="join-owl-3d" /><span className="owl-mail-badge" aria-hidden="true"><Mail /><i>E</i></span></div>
       </section>
 
       <footer className="wizard-footer">
         <div className="footer-crest"><div className="academy-mark"><span>E</span><i /><b>ENAC</b></div><p>{festMeta.organizer}</p></div>
         <div className="footer-links"><span>FOUR ZONES</span>{eventZones.map((zone, index) => <Link key={zone.name} href={zoneRoutes[index]}>{zone.name}</Link>)}</div>
-        <div className="footer-links"><span>FESTIVAL</span><button onClick={() => scrollTo("about")}>About</button><button onClick={() => scrollTo("three-days")}>Three-day overview</button><Link href="/access">Registration status</Link></div>
+        <div className="footer-links"><span>FESTIVAL</span><button onClick={() => scrollTo("about")}>About</button><button onClick={() => scrollTo("three-days")}>Three-day overview</button><Link href="/access">Registration</Link></div>
         <div className="footer-location"><span>PROPOSED VENUE</span><strong>CURAJ<br />Campus Zones</strong><p>Seminar hall, classrooms, labs and open activity areas</p></div>
         <div className="footer-bottom"><span>© ENAC · ENGINEERS NETWORK AT CURAJ</span><a className="model-credit" href="https://sketchfab.com/3d-models/owl-d177e1fbcce940cba32e434cc5a62f1a" target="_blank" rel="noreferrer">Animated 3D Owl · po · CC BY</a><div><Globe2 /><Users2 /><Mail /></div></div>
       </footer>

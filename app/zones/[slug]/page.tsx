@@ -1,6 +1,4 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
+import Link from "../../AppLink";
 import {
   ArrowLeft,
   ArrowRight,
@@ -62,8 +60,6 @@ const zoneConfigs = {
 } as const;
 
 type ZoneSlug = keyof typeof zoneConfigs;
-type ZonePageProps = { params: Promise<{ slug: string }> };
-
 const startupTitles = new Set([
   "Ideathon",
   "Market Research Round",
@@ -101,23 +97,10 @@ function ZoneHeading({ eyebrow, children }: { eyebrow: string; children: React.R
   );
 }
 
-export function generateStaticParams() {
-  return Object.keys(zoneConfigs).map((slug) => ({ slug }));
-}
-
-export async function generateMetadata({ params }: ZonePageProps): Promise<Metadata> {
-  const { slug } = await params;
-  if (!isZoneSlug(slug)) return {};
-  const zone = zoneConfigs[slug];
-  return {
-    title: `${zone.title} | ${festMeta.title}`,
-    description: `${zone.overview} Explore its official events, timetable and proposal-backed details.`,
-  };
-}
-
-export default async function ZonePage({ params }: ZonePageProps) {
-  const { slug } = await params;
-  if (!isZoneSlug(slug)) notFound();
+export default function ZonePage({ slug }: { slug: string }) {
+  if (!isZoneSlug(slug)) {
+    return <main className="access-page"><section className="access-panel"><div className="access-content"><div className="registration-status-view"><h2>ZONE<br /><span>NOT FOUND.</span></h2><p className="access-intro">The enchanted map could not find that activity zone.</p><Link className="submit-access" href="/">RETURN TO THE FOUR ZONES <ArrowLeft /></Link></div></div></section></main>;
+  }
 
   const config = zoneConfigs[slug];
   const zone = eventZones[config.index];
@@ -172,7 +155,7 @@ export default async function ZonePage({ params }: ZonePageProps) {
       </section>
 
       <section className="section-pad zone-section zone-overview" id="overview">
-        <ZoneHeading eyebrow="Official event structure">{config.title}</ZoneHeading>
+        <ZoneHeading eyebrow="Festival event structure">{config.title}</ZoneHeading>
         <div className="mission-board zone-overview-board">
           <div className="mission-brief zone-overview-copy">
             <span>ZONE OVERVIEW</span>
@@ -202,7 +185,7 @@ export default async function ZonePage({ params }: ZonePageProps) {
       )}
 
       <section className="schedule-section section-pad zone-section zone-schedule" id="timetable">
-        <ZoneHeading eyebrow="Filtered from the official proposal">Zone timetable</ZoneHeading>
+        <ZoneHeading eyebrow="Your route through the festival">Zone timetable</ZoneHeading>
         <div className="timetable proposal-timetable zone-timetable">
           <div className="timetable-candle"><Flame /><i /><i /></div>
           {relatedSchedule.map((event) => (
@@ -225,11 +208,11 @@ export default async function ZonePage({ params }: ZonePageProps) {
       <section className="join-magic zone-registration">
         <div className="join-bg" /><div className="join-veil" />
         <div className="join-copy proposal-contact zone-registration-copy">
-          <span>REGISTRATION STATUS</span>
-          <h2>OFFICIAL DETAILS<br /><em>TO FOLLOW.</em></h2>
-          <p>The proposal does not provide a registration URL, deadline, contact name, email address or phone number.</p>
-          <p>Official participation details must be announced by {festMeta.organizer}.</p>
-          <Link href="/access">READ REGISTRATION STATUS <ScrollText /></Link>
+          <span>ENTER THIS ZONE</span>
+          <h2>RESERVE YOUR<br /><em>PLACE.</em></h2>
+          <p>Select this activity zone in the registration portal and tell us what you want to build, pitch or explore.</p>
+          <p>{festMeta.organizer} · {festMeta.dates}</p>
+          <Link href={`/access?zone=${slug}`}>BEGIN REGISTRATION <ScrollText /></Link>
           <Link href="/">BACK TO THE FESTIVAL <ArrowLeft /></Link>
         </div>
       </section>
@@ -240,13 +223,13 @@ export default async function ZonePage({ params }: ZonePageProps) {
 function MainStageDetails() {
   return (
     <section className="speakers-section section-pad zone-section zone-main-details">
-      <ZoneHeading eyebrow="Contributor roles named in the proposal">Programme contributors</ZoneHeading>
-      <p className="section-deck zone-source-note">The proposal defines these roles but does not name individual speakers, founders, mentors or judges.</p>
+      <ZoneHeading eyebrow="The people shaping the programme">Programme contributors</ZoneHeading>
+      <p className="section-deck zone-source-note">Founders, mentors, faculty experts and judges will guide the stage programme. Speaker reveals will be published as confirmations arrive.</p>
       <div className="speaker-frames contributor-frames zone-contributors">
         {programmeContributors.map(([role, slot], index) => (
           <article key={role} className={`speaker-frame frame-${(index % 4) + 1} zone-contributor-card`}>
             <div className="portrait"><div className="portrait-castle" /><div className="portrait-shadow" /><i /><i /><span>0{index + 1}</span></div>
-            <p>{slot}</p><h3>{role}</h3><div><span>NAMES TO BE ANNOUNCED BY ENAC</span><Sparkles /></div>
+            <p>{slot}</p><h3>{role}</h3><div><span>CURATED BY ENAC</span><Sparkles /></div>
           </article>
         ))}
       </div>
@@ -257,7 +240,7 @@ function MainStageDetails() {
 function HackathonDetails() {
   return (
     <section className="section-pad zone-section zone-hackathon-details">
-      <ZoneHeading eyebrow="Complete proposal-backed mission">Extended hackathon</ZoneHeading>
+      <ZoneHeading eyebrow="Build through the night">Extended hackathon</ZoneHeading>
       <div className="mission-board zone-hackathon-board">
         <div className="mission-brief"><span>OBJECTIVE</span><h3>SOLVE REAL-WORLD PROBLEMS</h3><p>{hackathon.objective}</p><div><strong><Clock3 />{hackathon.duration}</strong><strong><Users2 />{hackathon.teamSize}</strong></div></div>
         <div className="mission-themes"><span>SUGGESTED THEMES</span><div>{hackathon.themes.map((theme) => <b key={theme}>{theme}</b>)}</div></div>

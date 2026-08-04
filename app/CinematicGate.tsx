@@ -32,15 +32,15 @@ type Cue = readonly [time: number, phase: IntroPhase];
 
 const FULL_CUES: readonly Cue[] = [
   [0, "void"],
-  [600, "awaken"],
-  [2_000, "approach"],
-  [4_800, "orbit"],
-  [6_600, "delivery"],
-  [8_200, "focus"],
-  [10_200, "seal"],
-  [11_400, "unfold"],
-  [13_600, "portal"],
-  [15_400, "reveal"],
+  [150, "awaken"],
+  [450, "approach"],
+  [1_850, "orbit"],
+  [2_850, "delivery"],
+  [3_700, "focus"],
+  [4_400, "seal"],
+  [5_150, "unfold"],
+  [6_050, "portal"],
+  [6_750, "reveal"],
 ] as const;
 
 const REDUCED_CUES: readonly Cue[] = [
@@ -50,7 +50,7 @@ const REDUCED_CUES: readonly Cue[] = [
   [1_300, "reveal"],
 ] as const;
 
-const FULL_DURATION = 16_800;
+const FULL_DURATION = 7_350;
 const REDUCED_DURATION = 1_800;
 
 const PHASE_ORDER: readonly IntroPhase[] = [
@@ -108,7 +108,7 @@ function getOwlVariants(mobile: boolean): Variants {
       y: mobile ? "16vh" : "14vh",
       scale: mobile ? 0.68 : 0.82,
       rotate: -2,
-      transition: { duration: 2.75, ease: [0.16, 1, 0.3, 1] },
+      transition: { duration: 1.35, ease: [0.16, 1, 0.3, 1] },
     },
     orbit: mobile
       ? {
@@ -117,7 +117,7 @@ function getOwlVariants(mobile: boolean): Variants {
           y: ["16vh", "25vh", "31vh"],
           scale: [0.68, 0.9, 0.78],
           rotate: [-2, -12, 4],
-          transition: { duration: 1.75, ease: "easeInOut" },
+          transition: { duration: .95, ease: "easeInOut" },
         }
       : {
           opacity: 1,
@@ -125,7 +125,7 @@ function getOwlVariants(mobile: boolean): Variants {
           y: ["14vh", "6vh", "31vh", "39vh", "23vh", "27vh"],
           scale: [0.82, 1.06, 0.88, 0.72, 0.82, 0.78],
           rotate: [-2, -9, -17, 4, 11, 2],
-          transition: { duration: 1.75, ease: "easeInOut" },
+          transition: { duration: .95, ease: "easeInOut" },
         },
     delivery: {
       opacity: 1,
@@ -133,7 +133,7 @@ function getOwlVariants(mobile: boolean): Variants {
       y: mobile ? "25vh" : "24vh",
       scale: mobile ? 0.58 : 0.67,
       rotate: 5,
-      transition: { duration: 1.55, ease: [0.22, 1, 0.36, 1] },
+      transition: { duration: .78, ease: [0.22, 1, 0.36, 1] },
     },
     focus: {
       opacity: 0.94,
