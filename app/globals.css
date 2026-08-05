@@ -20,10 +20,10 @@
   --text-dim: #9f885f;
   --mx: 0;
   --my: 0;
-  --font-magic: "Copperplate", "Copperplate Gothic Light", "Trajan Pro", Georgia, serif;
-  --font-book: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Baskerville, serif;
-  --font-rune: Papyrus, "Bradley Hand", fantasy;
-  --font-small: "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  --font-magic: "Cinzel", "Copperplate", "Copperplate Gothic Light", "Trajan Pro", Georgia, serif;
+  --font-book: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Baskerville, serif;
+  --font-rune: "Uncial Antiqua", Papyrus, "Bradley Hand", fantasy;
+  --font-small: "Roboto Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif;
 }
 
 * { box-sizing: border-box; }

@@ -525,7 +525,7 @@ const cinematicStyles = `
     contain: paint;
     background: #000;
     color: #e5bd6a;
-    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-family: var(--font-book);
   }
 
   .cin-key-art {
@@ -645,7 +645,7 @@ const cinematicStyles = `
     transition: opacity .2s ease;
   }
   .cin-carried-mail.is-visible { opacity: 1; }
-  .cin-carried-mail i { width: 17px; height: 17px; display: grid; place-items: center; border-radius: 50%; background: #6c1720; color: #e5bd6a; font-family: Copperplate, Georgia, serif; font-size: 9px; font-style: normal; }
+  .cin-carried-mail i { width: 17px; height: 17px; display: grid; place-items: center; border-radius: 50%; background: #6c1720; color: #e5bd6a; font-family: var(--font-magic); font-size: 9px; font-style: normal; }
 
   .cin-table {
     position: absolute;
@@ -683,10 +683,10 @@ const cinematicStyles = `
   .cin-envelope-flap { position: absolute; inset: 0; background: linear-gradient(145deg,#ead7a8,#b68750); clip-path: polygon(0 0,100% 0,50% 67%); filter: drop-shadow(0 7px 6px rgba(70,39,16,.2)); transform-origin: top; }
   .phase-seal .cin-envelope-flap { animation: cin-flap-loosen 1.1s ease forwards; }
   @keyframes cin-flap-loosen { to { transform: rotateX(17deg); filter: brightness(1.08); } }
-  .cin-address { position: absolute; z-index: 4; left: 50%; top: 18%; font-family: Papyrus, "Bradley Hand", fantasy; font-size: clamp(13px,2.1vw,19px); white-space: nowrap; transform: translateX(-50%); }
+  .cin-address { position: absolute; z-index: 4; left: 50%; top: 18%; font-family: var(--font-rune); font-size: clamp(13px,2.1vw,19px); white-space: nowrap; transform: translateX(-50%); }
   .cin-wax-seal { position: absolute; z-index: 5; left: 50%; top: 54%; width: 74px; height: 74px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 34% 29%,#a43d46,#681720 59%,#34080d); box-shadow: 0 8px 13px rgba(0,0,0,.35), inset 0 0 0 7px rgba(42,7,11,.25); transform: translate(-50%,-50%); }
   .cin-wax-seal::after { content: ''; position: absolute; inset: 10px; border: 1px solid rgba(229,189,106,.45); border-radius: 50%; }
-  .cin-wax-seal span { color: #e5bd6a; font-family: Copperplate, Georgia, serif; font-size: 29px; }
+  .cin-wax-seal span { color: #e5bd6a; font-family: var(--font-magic); font-size: 29px; }
   .phase-seal .cin-wax-seal { animation: cin-seal-glow .62s ease-in-out infinite alternate; }
   @keyframes cin-seal-glow { to { box-shadow: 0 0 27px #e5bd6a, 0 0 63px rgba(229,189,106,.68), inset 0 0 0 7px rgba(42,7,11,.25); transform: translate(-50%,-50%) scale(1.05); } }
   .cin-ribbon { position: absolute; z-index: 4; top: 54%; width: 37%; height: 8px; background: #5e1520; box-shadow: 0 3px 7px rgba(0,0,0,.25); }
@@ -717,10 +717,10 @@ const cinematicStyles = `
   .cin-letter-roll { position: absolute; left: -9px; right: -9px; height: 28px; border-radius: 18px; background: linear-gradient(#ead59f,#9d6b37 58%,#d9ba7e); box-shadow: 0 7px 11px rgba(44,24,9,.33); }
   .cin-letter-roll.roll-top { top: -8px; }
   .cin-letter-roll.roll-bottom { bottom: -8px; transform: rotate(180deg); }
-  .cin-letter-crest { position: relative; z-index: 2; width: 48px; height: 59px; display: grid; place-items: center; border: 2px solid #70431f; background: rgba(94,21,32,.13); color: #5e1520; font-family: Copperplate, Georgia, serif; font-size: 26px; clip-path: polygon(50% 0,95% 17%,88% 75%,50% 100%,12% 75%,5% 17%); }
-  .cin-open-letter > span { position: relative; z-index: 2; margin-top: 12px; color: #745026; font: 700 7px/1.2 "Arial Narrow", sans-serif; letter-spacing: .17em; }
-  .cin-open-letter h2 { position: relative; z-index: 2; margin: 11px 0 18px; font-family: Copperplate, Georgia, serif; font-size: clamp(40px,5.6vw,68px); font-weight: 500; line-height: .8; }
-  .cin-open-letter h2 em { color: #5e1520; font-family: Papyrus, "Bradley Hand", fantasy; font-weight: 400; }
+  .cin-letter-crest { position: relative; z-index: 2; width: 48px; height: 59px; display: grid; place-items: center; border: 2px solid #70431f; background: rgba(94,21,32,.13); color: #5e1520; font-family: var(--font-magic); font-size: 26px; clip-path: polygon(50% 0,95% 17%,88% 75%,50% 100%,12% 75%,5% 17%); }
+  .cin-open-letter > span { position: relative; z-index: 2; margin-top: 12px; color: #745026; font: 700 7px/1.2 var(--font-small); letter-spacing: .17em; }
+  .cin-open-letter h2 { position: relative; z-index: 2; margin: 11px 0 18px; font-family: var(--font-magic); font-size: clamp(40px,5.6vw,68px); font-weight: 500; line-height: .8; }
+  .cin-open-letter h2 em { color: #5e1520; font-family: var(--font-rune); font-weight: 400; }
   .cin-open-letter p { position: relative; z-index: 2; margin: 0; font-size: clamp(11px,1.3vw,14px); }
 
   .cin-quill { position: absolute; z-index: 28; left: 50%; top: 38%; width: 128px; height: 19px; border-radius: 100% 0 100% 0; background: linear-gradient(180deg,#f0dbad,#a48250); transform-origin: right center; filter: drop-shadow(0 0 12px rgba(229,189,106,.75)); }
