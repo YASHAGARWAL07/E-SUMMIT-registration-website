@@ -264,6 +264,12 @@ export const expectedOutcomes = [
   "Stronger innovation culture within the campus.",
 ];
 
+export const conclusion = [
+  "The ENAC 3-Day Innovation & Entrepreneurship Fest combines learning, innovation, entrepreneurship, technical development, pitching, fun engagement and networking across three well-paced days.",
+  "The extended two-night hackathon gives students time to build real solutions in depth, while the Pitch-e-thon and Shark Tank / Incubation Pitch Round connect promising ideas with mentors and incubation opportunities.",
+  "Continuous fun and engagement activities keep the wider student community involved throughout all three days.",
+];
+
 export const programmeContributors = [
   ["Alumni / Invited Guest", "Day 1 interaction"],
   ["Guest Session Contributors", "Day 1 and Day 2"],

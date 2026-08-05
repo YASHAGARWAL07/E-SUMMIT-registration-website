@@ -17,15 +17,21 @@ import {
   Users2,
 } from "lucide-react";
 import {
+  conclusion,
   engagementEvents,
   eventZones,
+  expectedOutcomes,
   festMeta,
   hackathon,
   majorEvents,
+  objectives,
   pitchTrack,
+  prizeCategories,
   programmeContributors,
+  safetyMeasures,
   schedules,
   schoolProgram,
+  volunteerTeams,
 } from "../../enac-content";
 
 const zoneConfigs = {
@@ -82,7 +88,7 @@ function scheduleBelongsToZone(slug: ZoneSlug, title: string, zone: string) {
 }
 
 function majorEventBelongsToZone(slug: ZoneSlug, title: string, zone: string) {
-  if (slug === "main-stage") return zone.includes("Main Stage");
+  if (slug === "main-stage") return zone.includes("Main Stage") || title.includes("Department-Wise Innovation");
   if (slug === "hackathon") return title.includes("Hackathon");
   if (slug === "startup-ideation") return zone.includes("Startup") || startupTitles.has(title);
   return false;
@@ -222,18 +228,40 @@ export default function ZonePage({ slug }: { slug: string }) {
 
 function MainStageDetails() {
   return (
-    <section className="speakers-section section-pad zone-section zone-main-details">
-      <ZoneHeading eyebrow="The people shaping the programme">Programme contributors</ZoneHeading>
-      <p className="section-deck zone-source-note">Founders, mentors, faculty experts and judges will guide the stage programme. Speaker reveals will be published as confirmations arrive.</p>
-      <div className="speaker-frames contributor-frames zone-contributors">
-        {programmeContributors.map(([role, slot], index) => (
-          <article key={role} className={`speaker-frame frame-${(index % 4) + 1} zone-contributor-card`}>
-            <div className="portrait"><div className="portrait-castle" /><div className="portrait-shadow" /><i /><i /><span>0{index + 1}</span></div>
-            <p>{slot}</p><h3>{role}</h3><div><span>CURATED BY ENAC</span><Sparkles /></div>
-          </article>
-        ))}
-      </div>
-    </section>
+    <>
+      <section className="section-pad zone-section zone-main-details">
+        <ZoneHeading eyebrow="Why ENAC is bringing everyone together">Festival objectives</ZoneHeading>
+        <div className="major-event-grid zone-activity-grid">
+          {objectives.map((objective, index) => <article className="major-event-card zone-activity-card" key={objective}><div><span>{String(index + 1).padStart(2, "0")}</span><i /></div><h3>{objective}</h3><Sparkles /></article>)}
+        </div>
+      </section>
+      <section className="speakers-section section-pad zone-section zone-main-details">
+        <ZoneHeading eyebrow="The people shaping the programme">Programme contributors</ZoneHeading>
+        <p className="section-deck zone-source-note">Founders, mentors, faculty experts and judges will guide the stage programme. Speaker reveals will be published as confirmations arrive.</p>
+        <div className="speaker-frames contributor-frames zone-contributors">
+          {programmeContributors.map(([role, slot], index) => (
+            <article key={role} className={`speaker-frame frame-${(index % 4) + 1} zone-contributor-card`}>
+              <div className="portrait"><div className="portrait-castle" /><div className="portrait-shadow" /><i /><i /><span>0{index + 1}</span></div>
+              <p>{slot}</p><h3>{role}</h3><div><span>CURATED BY ENAC</span><Sparkles /></div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="section-pad zone-section zone-main-details">
+        <ZoneHeading eyebrow="How the three-day fest will run">Safety & volunteer operations</ZoneHeading>
+        <div className="mission-board zone-hackathon-board">
+          <div className="mission-submissions"><span>SAFETY & DISCIPLINE</span>{safetyMeasures.map((measure) => <div key={measure}><p>{measure}</p><Check /></div>)}</div>
+          <div className="mission-submissions"><span>VOLUNTEER TEAM DIVISION</span>{volunteerTeams.map(([team, responsibility]) => <div key={team}><strong>{team}</strong><p>{responsibility}</p><Users2 /></div>)}</div>
+        </div>
+      </section>
+      <section className="section-pad zone-section zone-main-details">
+        <ZoneHeading eyebrow="What the fest is designed to create">Expected outcomes</ZoneHeading>
+        <div className="major-event-grid zone-activity-grid">
+          {expectedOutcomes.map((outcome, index) => <article className="major-event-card zone-activity-card" key={outcome}><div><span>{String(index + 1).padStart(2, "0")}</span><i /></div><h3>{outcome}</h3><Trophy /></article>)}
+        </div>
+        <div className="mission-board zone-overview-board"><div className="mission-brief zone-overview-copy"><span>CONCLUSION</span><h3>BUILD, PITCH, CONNECT AND CELEBRATE</h3>{conclusion.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></div>
+      </section>
+    </>
   );
 }
 
@@ -248,6 +276,7 @@ function HackathonDetails() {
         <div className="judging-runes"><span>JUDGING · 100 MARKS</span>{hackathon.criteria.map(([label, marks]) => <div key={label}><p>{label}</p><i><b style={{ width: `${marks * 4}%` }} /></i><strong>{marks}</strong></div>)}</div>
       </div>
       <div className="overnight-timeline zone-overnight-timeline"><h3><MoonStar /> OVERNIGHT HACKATHON PLAN</h3>{hackathon.overnight.map(([time, activity], index) => <div key={time}><span>{String(index + 1).padStart(2, "0")}</span><time>{time}</time><p>{activity}</p><i /></div>)}</div>
+      <PrizeDetails category="Hackathon" />
     </section>
   );
 }
@@ -264,6 +293,7 @@ function StartupDetails() {
         <div className="pitch-scroll"><i className="scroll-roll top" /><i className="scroll-roll bottom" /><span>THE PITCH MUST INCLUDE</span>{pitchTrack.mustInclude.map((item, index) => <p key={item}><b>{String(index + 1).padStart(2, "0")}</b>{item}</p>)}</div>
         <div className="pitch-criteria"><span>JUDGING · 100 MARKS</span>{pitchTrack.criteria.map(([label, marks]) => <div key={label}><p>{label}</p><strong>{marks}</strong></div>)}<h4>POSSIBLE OUTCOMES</h4><div className="outcome-tags">{pitchTrack.outcomes.map((outcome) => <b key={outcome}>{outcome}</b>)}</div><small>{pitchTrack.disclaimer}</small></div>
       </div>
+      <PrizeDetails category="Pitch-e-thon & Shark Tank / Incubation Pitch" />
     </section>
   );
 }
@@ -287,6 +317,13 @@ function FunDetails() {
         <div className="school-copy"><span>SEPARATE SCHOOL PROGRAMME</span><h2>YOUNG<br /><em>INNOVATORS</em></h2><strong><GraduationCap />{schoolProgram.audience}</strong><p>{schoolProgram.purpose}</p><p>{schoolProgram.note}</p></div>
         <div className="school-events">{schoolProgram.events.map((event, index) => <div key={event}><span>{String(index + 1).padStart(2, "0")}</span><p>{event}</p><Trophy /></div>)}</div>
       </section>
+      <section className="section-pad zone-section zone-fun-prizes"><PrizeDetails category="Parallel Events" /></section>
     </>
   );
+}
+
+function PrizeDetails({ category }: { category: string }) {
+  const prize = prizeCategories.find((entry) => entry.title === category);
+  if (!prize) return null;
+  return <div className="mission-board zone-overview-board"><div className="mission-themes zone-overview-events"><span>SUGGESTED PRIZE CATEGORIES</span><h3>{prize.title}</h3><div>{prize.items.map((item) => <b key={item}><Trophy />{item}</b>)}</div></div></div>;
 }
